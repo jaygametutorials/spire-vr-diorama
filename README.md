@@ -23,10 +23,38 @@ treasure rooms, all ancients and all events.
 
 ## Install
 
-1. Download `SpireVRDiorama-<version>.zip` from the
-   [Releases](../../releases) page and unzip it anywhere.
-2. Close the game.
-3. Right-click `install.ps1` → **Run with PowerShell**, or in PowerShell from the unzipped
+Download `SpireVRDiorama-<version>.zip` from the [Releases](../../releases) page and unzip it
+anywhere. Then install it by hand (option A) or with the script (option B).
+
+### Option A: by hand (no PowerShell)
+
+1. Close the game.
+2. Open the game folder: in your Steam **Library**, right-click **Slay the Spire 2** →
+   **Manage** → **Browse local files**. This is the folder that contains `SlayTheSpire2.exe`.
+3. In the game folder, open the `mods` folder. If there isn't one, create a new folder named
+   `mods`.
+4. Inside `mods`, create a new folder named `StsVr`.
+5. From the unzipped download, copy **`StsVr.dll`** and **`StsVr.json`** into that `StsVr`
+   folder. You should end up with:
+   ```
+   Slay the Spire 2\mods\StsVr\StsVr.dll
+   Slay the Spire 2\mods\StsVr\StsVr.json
+   ```
+6. Copy **`override.cfg`** into the game folder itself, next to `SlayTheSpire2.exe`:
+   ```
+   Slay the Spire 2\override.cfg
+   ```
+   This file turns on the engine's VR support and its Vulkan renderer (the default DirectX 12
+   renderer crashes in VR on some graphics cards). If Windows asks, choose **Replace**.
+7. Carry on from step 3 of option B below (start Quest Link and launch the game).
+
+The other files in the download (`.ps1` scripts, README, LICENSE) are only for option B and
+don't need to be copied.
+
+### Option B: with the install script
+
+1. Close the game.
+2. Right-click `install.ps1` → **Run with PowerShell**, or in PowerShell from the unzipped
    folder:
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\install.ps1
@@ -35,8 +63,8 @@ treasure rooms, all ancients and all events.
    It copies the mod to `<game>\mods\StsVr` and puts `override.cfg` in the game folder, which
    turns on the engine's VR support and its Vulkan renderer (the default DirectX 12 renderer
    crashes in VR on some graphics cards).
-4. Start Quest Link or Air Link (SteamVR is not needed), then launch the game from Steam.
-5. The first time, the game asks to enable mods; accept, and it restarts.
+3. Start Quest Link or Air Link (SteamVR is not needed), then launch the game from Steam.
+4. The first time, the game asks to enable mods; accept, and it restarts.
    Modded saves are kept separate from normal saves.
 
 Without a headset connected the game starts normally on the desktop.
@@ -86,11 +114,18 @@ The main settings:
 
 ## Uninstall
 
+**By hand:** close the game, then in the game folder delete the `mods\StsVr` folder and the
+`override.cfg` file next to `SlayTheSpire2.exe`.
+
+**With the script:**
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 ```
 
-This removes the mod and the `override.cfg` it added. Your saves are not touched.
+This removes the mod and the `override.cfg` it added.
+
+Either way your saves are not touched.
 
 ## Building from source
 
