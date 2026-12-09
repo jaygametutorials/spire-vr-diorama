@@ -1,0 +1,11 @@
+{
+  "id": "StsVr",
+  "name": "Spire VR Diorama",
+  "author": "jaygametutorials",
+  "description": "Play Slay the Spire 2 in VR: the combat scene becomes a layered 3D diorama with the backgrounds wrapped around you, played with laser-pointer controllers.",
+  "version": "0.2.0",
+  "has_dll": true,
+  "has_pck": false,
+  "affects_gameplay": false,
+  "min_game_version": "0.114.0"
+}
