@@ -34,6 +34,8 @@ public sealed class VrManager
     private XRController3D? _left, _right;
     private Camera3D? _previewCam;
     private Node3D? _head;
+    private Spectator? _spectator;
+    private bool _f7;
     private LayerManager _layers = null!;
     private Diorama _diorama = null!;
     private Ambience _ambience = null!;
@@ -150,8 +152,10 @@ public sealed class VrManager
             _world.AddChild(_previewCam);
             _head = _previewCam;
         }
+        _spectator = new Spectator(_root, _view3d.FindWorld3D(), _cfg);
+        if (_xrOn && _cfg.SpectatorView) _spectator.SetEnabled(true);
         Directory.CreateDirectory(Path.Combine(_cfg.ModDir, "preview"));
-        VrLog.Info("Started. F8 = dump scene tree, F9 = save preview images, F10 = recenter.");
+        VrLog.Info("Started. F8 = dump scene tree, F9 = save preview images, F10 = recenter, F7 = spectator view.");
         if (!_xrOn && Tour.Requested(_cfg.ModDir))
         {
             VrLog.Info("Tour requested: visiting every screen automatically.");
@@ -205,6 +209,7 @@ public sealed class VrManager
                 if (_xrOn) { XRController3D? ch = CardsHandCtrl; if (ch != null && ch.GetHasTrackingData()) hand = ch.GlobalTransform; }
                 else hand = head * new Transform3D(Basis.Identity, new Vector3(0.2f, -0.42f, -0.5f));
                 _diorama.UpdateAttached(head, hand, dt, _xrOn && !string.Equals(_cfg.HudFollow, "locked", StringComparison.OrdinalIgnoreCase));
+                _spectator?.Update(head, dt);
             }
             _ambience.Update();
 
@@ -413,6 +418,9 @@ public sealed class VrManager
         if (f8 && !_f8) DumpTree();
         if (f9 && !_f9) { SavePreview("manual"); SaveLayers("manual"); }
         if (f10 && !_f10) Recenter();
+        bool f7 = Input.IsKeyPressed(Key.F7);
+        if (f7 && !_f7) _spectator?.Toggle();
+        _f7 = f7;
         _f8 = f8; _f9 = f9; _f10 = f10;
     }
 

@@ -88,6 +88,11 @@ scene. The trigger on the hand holding the cards cancels.
 
 Screen shake becomes controller rumble instead.
 
+**Streaming to friends:** while you play in VR, the game's desktop window shows the VR scene from
+a steady camera that follows your head without tilting. Share the **Slay the Spire 2** window in
+Discord (Share Your Screen → Applications), OBS or similar. Press **F7** on the keyboard to switch
+the window between this spectator view and the normal flat game.
+
 ## Settings
 
 `<game>\mods\StsVr\StsVr.config.json` is created on first launch. Edit it with the game closed.
@@ -111,6 +116,8 @@ The main settings:
 | `ambient_particles`, `ambient_particle_count` | true, 350 | The floating motes |
 | `allow_screen_shake` | false | Keep the game's camera shake (not recommended in VR) |
 | `haptics` | true | Controller rumble |
+| `spectator_view` | true | Show the VR scene in the desktop window while in VR (F7 toggles) |
+| `spectator_fov`, `spectator_smoothing` | 80, 4 | Spectator camera field of view (degrees) and how quickly it follows your head |
 
 ## Uninstall
 

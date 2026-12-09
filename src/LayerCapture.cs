@@ -779,6 +779,7 @@ public sealed class LayerManager
     private void OnNodeAdded(Node node)
     {
         if (node is not CanvasItem ci) return;
+        if (node.HasMeta(Spectator.DesktopMeta)) return;
         // Inside an additive subtree: stay in that additive layer.
         if (node.GetParent() is CanvasItem pc)
         {

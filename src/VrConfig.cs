@@ -96,6 +96,13 @@ public class VrConfig
     /// <summary>Height in the picture (0 = top, 1 = bottom) of the floor the characters stand on; the background grows around it.</summary>
     [JsonPropertyName("floor_line")] public float FloorLine { get; set; } = 0.66f;
 
+    /// <summary>In VR, show a steady view of the VR scene in the desktop window (for streaming). F7 switches it with the normal game.</summary>
+    [JsonPropertyName("spectator_view")] public bool SpectatorView { get; set; } = true;
+
+    /// <summary>Field of view (degrees) and smoothing (higher = follows your head faster) of the spectator view.</summary>
+    [JsonPropertyName("spectator_fov")] public float SpectatorFov { get; set; } = 80f;
+    [JsonPropertyName("spectator_smoothing")] public float SpectatorSmoothing { get; set; } = 4f;
+
     /// <summary>Settings format version, used to move old installs to new defaults.</summary>
     [JsonPropertyName("config_version")] public int ConfigVersion { get; set; } = 0;
 
